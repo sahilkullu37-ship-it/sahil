@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Click for Love</title>
+<style>
+  body{margin:0;display:grid;place-items:center;height:100vh;background:#fff0f4;font-family:system-ui}
+  .pop{position:fixed;inset:0;display:none;align-items:center;justify-content:center;backdrop-filter:blur(3px)}
+  .card{background:#fff;border-radius:16px;padding:28px;text-align:center;box-shadow:0 30px 80px rgba(200,30,90,.12)}
+  .big{font-size:44px;color:#d61f66;margin:0}
+  .conf{position:fixed;inset:0;pointer-events:none}
+  .c{position:absolute;width:10px;height:14px;border-radius:2px;opacity:.9}
+  .btn-link {
+    display: inline-block;
+    text-decoration: none;
+    padding: 14px 20px;
+    border-radius: 12px;
+    border: 0;
+    background: #ff4d9e;
+    color: #fff;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(255,77,158,.18);
+    font-family: inherit;
+    font-size: inherit;
+    transition: background 0.2s;
+  }
+  .btn-link:hover {
+    background: #d61f66;
+  }
+</style>
+</head>
+<body>
+  <a href="#" id="open" class="btn-link">Tap me 💓</a>
+  <div class="pop" id="pop">
+    <div class="card">
+      <p class="big">I love you 😽</p>
+      <p>Always and forever.</p>
+      <button onclick="closePop()">Close</button>
+    </div>
+  </div>
+  <div class="conf" id="conf"></div>
+<script>
+  const pop = document.getElementById('pop');
+  document.getElementById('open').onclick = (e)=>{
+    e.preventDefault();
+    pop.style.display='flex'; spawnConfetti();
+  };
+  function closePop(){ pop.style.display='none';}
+  function spawnConfetti(){
+    const c = document.getElementById('conf');
+    for(let i=0;i<60;i++){
+      const el = document.createElement('div');
+      el.className='c';
+      el.style.left = Math.random()*100+'%';
+      el.style.top = Math.random()*100+'%';
+      el.style.background = ['#ff4d9e','#ffd4ea','#ffd07a','#ff8fb1'][Math.floor(Math.random()*4)];
+      el.style.transform = 'rotate('+Math.random()*360+'deg)';
+      c.appendChild(el);
+      setTimeout(()=>el.remove(),2500);
+    }
+  }
+</script>
+</body>
+
+</html> 
+</body>
+</html>
